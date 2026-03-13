@@ -42,6 +42,6 @@ Startup recall should produce:
 
 Not:
 
-- raw rows
+- raw SQL rows
 - long memory dumps
 - every matching result

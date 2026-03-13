@@ -1,0 +1,31 @@
+{
+  "name": "hybrid-memory",
+  "version": "1.0.0",
+  "description": "Local MCP-backed durable memory with SQLite FTS and LanceDB semantic search",
+  "license": "MIT",
+  "type": "module",
+  "main": "mcp-server.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nomadcxx/hybrid-memory.git"
+  },
+  "keywords": [
+    "mcp",
+    "memory",
+    "sqlite",
+    "lancedb",
+    "agents"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node mcp-server.js"
+  },
+  "dependencies": {
+    "@lancedb/lancedb": "^0.26.2",
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "better-sqlite3": "^12.6.2",
+    "zod": "^3.24.4"
+  }
+}

@@ -1,0 +1,17 @@
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+*.tmp
+*.swp
+
+mcp/node_modules/
+mcp/data/
+mcp/*.db
+mcp/*.db-shm
+mcp/*.db-wal
+data/
+*.db
+*.db-shm
+*.db-wal

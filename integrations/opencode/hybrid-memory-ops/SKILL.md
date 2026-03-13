@@ -1,82 +1,58 @@
 ---
 name: hybrid-memory-ops
-description: Use when starting, resuming, or ending non-trivial coding, debugging, RCA, incident analysis, or architecture and design work where prior failures, decisions, conventions, constraints, or durable user or team preferences may matter across sessions and should be recalled from or stored to a hybrid-memory MCP backend
+description: Use when starting, resuming, or ending non-trivial coding, debugging, RCA, incident analysis, or architecture/design work in OpenCode where prior failures, decisions, conventions, constraints, or durable user or team preferences may matter across sessions and should be recalled from or stored to the MCP-backed hybrid-memory system
 ---
 
-# Hybrid Memory Ops
+# Hybrid Memory Ops For OpenCode
 
 ## Overview
 
-Use this skill to operate a `hybrid-memory` MCP backend well from OpenCode.
+Use this skill to operate `hybrid-memory` selectively inside OpenCode.
 
-The operating rule is simple: recall small, retrieve in stages, and store only distilled durable leverage.
+The goal is durable, low-noise memory. This is intentionally different from aggressive "always recall/store" workflows.
 
-## When to Use
-
-Use this skill when:
-
-- starting or resuming non-trivial coding, debugging, RCA, incident triage, or architecture work
-- recurring bugs, repeated dead ends, or "we've seen this before" signals suggest prior debugging may matter
-- a root cause, failed experiment, benchmark, mitigation, or rejected approach should be checked before repeating work
-- making, revisiting, documenting, or explaining an architecture or design decision, trade-off, or prior rationale
-- stable user or team preferences, conventions, constraints, or operating habits are shaping implementation choices
-- ending a session that produced durable causes, decisions, benchmarks, conventions, constraints, or preferences worth preserving
-
-Do not use this skill to:
-
-- treat small mechanical tasks as memory-worthy by default
-- dump raw session notes into long-term memory
-- treat `hybrid-memory` like a transcript archive
-- run broad memory searches continuously
-
-## Required Workflow
-
-Invoking this skill does not automatically require touching the memory backend.
-If the startup gate is not met, skip recall.
-If no durable outcome emerged, skip store.
+## Workflow
 
 1. decide whether startup recall is warranted
-2. if warranted, do one small startup recall
-3. do targeted mid-session lookup when recurring failures appear, an RCA question arises, an architecture or design choice is being revisited, or a durable preference or constraint may change the approach
-4. run a brief harvest gate; a candidate passes only if all are true: it will likely help in a future session, it is specific enough to change behavior, it remains true beyond the current task or run, and it can be distilled into a short reusable statement
-5. store only candidates that passed the gate and are new, corrective, or materially better than existing memory
+2. if warranted, do one small recall pass
+3. use targeted lookup only when a real trigger appears
+4. run a harvest gate at the end of a substantial session
+5. store only new or materially better durable findings
 
-## Critical Rules
+## Use This When
 
-- never confuse `hybrid-memory` with local markdown memory files
-- never store raw command output or transcript-like notes
-- never write memory just because a session happened
-- never do broad recall when a small shortlist will do
-- never skip the distillation step before storing
-- default to zero memory writes unless a concrete durable item is identified
-- prefer a single focused recall or lookup burst; do not keep reformulating searches unless new evidence appears
-- most sessions should produce zero memory writes
-- do not store task status, to-dos, implementation inventories, temporary workarounds, one-off environment facts, or current-file specifics unless they become durable rules
-- do not treat a single request as a stable preference; store preferences only when they are repeated, explicit, or clearly enduring
-- do not store a candidate that overlaps existing memory unless it materially updates, corrects, or replaces it
-- prefer one precise memory over several overlapping ones
+- resuming non-trivial debugging, RCA, or architecture work
+- recurring failures suggest prior context may exist
+- project conventions or durable preferences may affect the approach
+- the session produced a root cause, durable decision, reusable pattern, or stable constraint
 
-## OpenCode Notes
+## Do Not Use This To
 
-- install this skill under a standard OpenCode skill location such as `~/.config/opencode/skills/`
-- some environments may use project-local skills instead
-- tool namespaces vary across OpenCode bridges, so refer to the backend conceptually rather than hardcoding one naming form
+- dump raw session notes
+- store every failure automatically
+- run broad memory recall continuously
+- treat `hybrid-memory` as a task log
+
+## Tooling Notes
+
+OpenCode environments vary. MCP tools may appear as:
+
+- `hybrid-memory_memory_*`
+- a bridged namespace such as `mcp__hybrid_memory__*`
+- another MCP wrapper depending on the host
+
+Use the available tool names in your environment, but keep the same selective workflow.
+
+## Installation Notes
+
+Typical install location:
+
+- `~/.config/opencode/skills/hybrid-memory-ops`
+
+Some setups may instead prefer a project-local skill directory.
 
 ## References
 
 - `references/recall.md`
 - `references/triggers.md`
 - `references/harvest.md`
-
-## Target Backend
-
-The intended backend is a `hybrid-memory` MCP server exposing tools such as:
-
-- `memory_search`
-- `memory_semantic`
-- `memory_store`
-- `memory_get`
-
-## Bottom Line
-
-`hybrid-memory` should hold distilled future leverage, not session exhaust.

@@ -25,49 +25,20 @@ Before calling `memory_store`:
 2. remove noise and transient detail
 3. store only the final distilled candidates
 
-If the environment supports delegated summarization, prefer a cheaper or lower-tier agent for the first-pass harvest distillation rather than using a premium model for routine memory cleanup.
-
-Good candidate fields:
-
-- `text`
-- `category`
-- `importance`
-- `entity`
-- `key`
-- `area`
-- `source`
-- optional `suggested_action`
+If the environment supports delegated summarization, prefer a cheaper/lower-tier agent for the first-pass harvest distillation rather than using a premium model for routine memory cleanup.
 
 ## Good Candidates
 
-- "Longform low_memory failures terminate at reload_start during speaker-boundary transitions; late reloads degrade catastrophically."
-- "For hot reloads, cold-start compile or warmup work should be treated as startup-only until proven otherwise."
-- "Project X requires parser-safe `Speaker N:` labels for downstream tooling."
+- validated root causes
+- decision rationales
+- rejected alternatives that should not be retried blindly
+- durable conventions, constraints, or preferences
+- benchmark results that should change future choices
 
 ## Bad Candidates
 
-- "Ran tests and looked at logs."
-- "Spent time debugging memory issue."
 - raw command output
-- long narrative summaries with no durable lesson
+- transcript-like notes
+- "worked on X" summaries
+- temporary blockers that do not generalize
 - speculative fixes not yet validated
-
-## Suggested Categories
-
-- `error`
-- `decision`
-- `pattern`
-- `preference`
-- `context`
-
-## Suggested Importance
-
-- `permanent` for stable conventions or durable preferences
-- `stable` for proven root causes, patterns, and design decisions
-- `active` only when the context is likely relevant for a near-future continuation
-
-## Store Discipline
-
-- prefer one strong memory over several weak ones
-- avoid duplicates by using stable `entity` + `key`
-- treat `hybrid-memory` as durable leverage, not activity history

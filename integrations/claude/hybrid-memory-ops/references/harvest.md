@@ -1,26 +1,17 @@
 # Harvest And Store
 
-## Principle
+Before storing, ask:
 
-Store only durable, distilled findings that would help a future session act better.
+- will this help in a future session?
+- is it specific enough to change behavior?
+- does it remain true beyond the current task?
 
-## Harvest Gate
+If not, skip it.
 
-Consider harvest only if the session produced one or more of:
+Good categories:
 
-- a validated root cause
-- a durable decision with rationale
-- a reusable pattern
-- a durable project convention
-- a user preference that changes future execution
-- a benchmark or comparison result that should influence future work
-
-If none of these happened, store nothing.
-
-## Distill Before Store
-
-Before storing:
-
-1. produce compact candidate items
-2. remove noise and transient detail
-3. store only the final distilled candidates
+- decision
+- pattern
+- preference
+- context
+- error

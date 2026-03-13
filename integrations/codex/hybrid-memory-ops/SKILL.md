@@ -1,13 +1,13 @@
 ---
 name: hybrid-memory-ops
-description: Use when starting, resuming, or ending non-trivial coding, debugging, RCA, incident analysis, or architecture/design work where prior failures, decisions, conventions, constraints, or durable user/team preferences may matter across sessions and should be recalled from or stored to a hybrid-memory MCP backend
+description: Use when starting, resuming, or ending non-trivial coding, debugging, RCA, incident analysis, or architecture/design work where prior failures, decisions, conventions, constraints, or durable user or team preferences may matter across sessions and should be recalled from or stored to the MCP-backed hybrid-memory system
 ---
 
 # Hybrid Memory Ops
 
 ## Overview
 
-Use this skill to operate a `hybrid-memory` MCP backend well.
+Use this skill to operate the MCP-backed `hybrid-memory` system well.
 
 The core rule is simple: recall small, retrieve in stages, and store only distilled durable leverage.
 
@@ -64,17 +64,14 @@ If no durable outcome emerged, skip store.
 Read the reference files as needed:
 
 - `references/recall.md`
-  Read first when deciding what to recall at session start
 - `references/triggers.md`
-  Read when deciding whether mid-session memory lookup is warranted
 - `references/harvest.md`
-  Read before storing any durable memory candidate
 
 ## Target Backend
 
-The intended backend is a `hybrid-memory` MCP server configured in the local agent environment.
+The intended backend is the MCP-backed `hybrid-memory` server.
 
-Use the existing MCP tools such as:
+Use the MCP tools your environment exposes for:
 
 - `memory_search`
 - `memory_semantic`
